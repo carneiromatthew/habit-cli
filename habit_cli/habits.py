@@ -107,6 +107,11 @@ def streak(data: dict, name: str, as_of: date | None = None) -> dict:
     return {"current": current, "longest": longest}
 
 
+def delete(data: dict, name: str) -> None:
+    habit = _find(data, name)
+    data["habits"].remove(habit)
+
+
 def _find(data: dict, name: str) -> dict:
     for h in data["habits"]:
         if h["name"].lower() == name.lower():

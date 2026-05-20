@@ -54,6 +54,7 @@ python habit.py streak "Drink water"
 | `list` | List all habits with today's status. |
 | `summary` | Show a 7-day completion grid. |
 | `streak <name>` | Show current and longest streak for a habit. |
+| `delete <name>` | Remove a habit and all its history permanently. |
 | `help` | Print the commands reference table. |
 
 ---

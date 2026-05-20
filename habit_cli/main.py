@@ -41,6 +41,9 @@ def main() -> None:
     p_streak = sub.add_parser("streak", help="Show current and longest streak for a habit")
     p_streak.add_argument("name", help="Habit name")
 
+    p_delete = sub.add_parser("delete", help="Remove a habit permanently")
+    p_delete.add_argument("name", help="Habit name")
+
     sub.add_parser("help", help="Show commands table")
 
     args = parser.parse_args()
@@ -83,6 +86,11 @@ def main() -> None:
 
         elif args.command == "streak":
             display.print_streak(args.name, habits.streak(data, args.name))
+
+        elif args.command == "delete":
+            habits.delete(data, args.name)
+            storage.save(data)
+            print(f"Deleted: {args.name}")
 
     except ValueError as e:
         print(f"Error: {e}", file=sys.stderr)

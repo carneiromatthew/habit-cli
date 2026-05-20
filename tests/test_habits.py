@@ -132,6 +132,32 @@ class TestAddProgress(unittest.TestCase):
             habits.add_progress(_empty(), "Ghost", 1)
 
 
+class TestDelete(unittest.TestCase):
+    def test_deletes_habit(self):
+        data = _empty()
+        habits.add(data, "Run")
+        habits.delete(data, "Run")
+        self.assertEqual(data["habits"], [])
+
+    def test_delete_leaves_others_intact(self):
+        data = _empty()
+        habits.add(data, "Run")
+        habits.add(data, "Sleep")
+        habits.delete(data, "Run")
+        self.assertEqual(len(data["habits"]), 1)
+        self.assertEqual(data["habits"][0]["name"], "Sleep")
+
+    def test_unknown_habit_raises(self):
+        with self.assertRaises(ValueError):
+            habits.delete(_empty(), "Ghost")
+
+    def test_delete_case_insensitive(self):
+        data = _empty()
+        habits.add(data, "Run")
+        habits.delete(data, "RUN")
+        self.assertEqual(data["habits"], [])
+
+
 class TestListHabits(unittest.TestCase):
     def test_returns_empty_list(self):
         self.assertEqual(habits.list_habits(_empty()), [])

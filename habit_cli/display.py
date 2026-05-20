@@ -8,6 +8,7 @@ COMMANDS = [
     ("list",     "python habit.py list"),
     ("summary",  "python habit.py summary"),
     ("streak",   'python habit.py streak "Drink water"'),
+    ("delete",   'python habit.py delete "Drink water"'),
     ("help",     "python habit.py help"),
 ]
 
